@@ -9,7 +9,7 @@ complète **uniquement sa section** sur sa branche (moins de conflits git).
 
 | # | Parcours | Type | Responsable | Branche |
 | --- | --- | --- | --- | --- |
-| 1 | Connexion d'un compte bloqué | négatif | [À COMPLÉTER] | `feature/parcours-1` |
+| 1 | Connexion refusée (compte bloqué, identifiants invalides) | négatif | Ben | `feature/parcours-1` |
 | 2 | Ajout de produits au panier | positif | [À COMPLÉTER] | `feature/parcours-2` |
 | 3 | Commande complète (checkout) | positif | Maxime | `feature/parcours-3` |
 
@@ -25,8 +25,16 @@ Phrase commune déjà disponible (`tests/steps/common.steps.ts`) :
 - **Résultat attendu :**
   - message d'erreur exact : `Epic sadface: Sorry, this user has been locked out.`
   - l'URL reste celle de la page de connexion (pas de `inventory.html`).
-- **Piste de variante (Scenario Outline) :** mot de passe faux, champ utilisateur vide.
-  [À COMPLÉTER par le responsable : messages exacts relevés sur le site]
+- **Variantes (Plan du scénario, même résultat attendu : refus + message exact) :**
+
+  | Cas | Utilisateur | Mot de passe | Message exact attendu |
+  | --- | --- | --- | --- |
+  | compte bloqué | `locked_out_user` | valide (`SAUCE_PASSWORD`) | `Epic sadface: Sorry, this user has been locked out.` |
+  | mot de passe faux | `standard_user` | `mauvais_mdp` | `Epic sadface: Username and password do not match any user in this service` |
+  | identifiant vide | (vide) | (vide) | `Epic sadface: Username is required` |
+
+  Messages relevés sur le site le 18/12 avec le codegen (`codegen/parcours-1-connexion-refusee.ts`),
+  avant l'écriture des scénarios. Dans tous les cas, l'URL reste celle de la page de connexion.
 
 ## Parcours 2 : ajout de produits au panier
 
