@@ -9,6 +9,8 @@
 import { Before, After, AfterAll, Status, setDefaultTimeout } from '@cucumber/cucumber';
 import { chromium, Browser, BrowserContext, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
+import { CartPage } from '../pages/CartPage';
 
 const BASE_URL = process.env.BASE_URL ?? 'https://www.saucedemo.com/';
 
@@ -20,6 +22,8 @@ let context: BrowserContext;
 export let page: Page;
 export let loginPage: LoginPage;
 // Parcours 1, 2, 3 : ajouter ici « export let xxxPage: XxxPage; »
+export let inventoryPage: InventoryPage; // parcours 2
+export let cartPage: CartPage; // parcours 2
 
 Before(async function () {
   // Le navigateur n'est lancé qu'une fois, puis réutilisé
@@ -33,6 +37,8 @@ Before(async function () {
   page = await context.newPage();
   loginPage = new LoginPage(page);
   // Parcours 1, 2, 3 : ajouter ici « xxxPage = new XxxPage(page); »
+  inventoryPage = new InventoryPage(page); // parcours 2
+  cartPage = new CartPage(page); // parcours 2
 });
 
 After(async function ({ pickle, result }) {
