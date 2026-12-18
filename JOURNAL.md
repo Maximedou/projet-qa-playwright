@@ -4,9 +4,9 @@
 
 | Membre | Rôle | Branche |
 | --- | --- | --- |
-| [À COMPLÉTER] | socle commun + parcours 1 | `feature/parcours-1` |
-| [À COMPLÉTER] | parcours 2 | `feature/parcours-2` |
-| [À COMPLÉTER] | parcours 3 | `feature/parcours-3` |
+| [Ben Aymar] | parcours 1 | `feature/parcours-1` |
+| [Abel Correia] | parcours 2 | `feature/parcours-2` |
+| [Maxime Douchet] | parcours 3 | `feature/parcours-3` |
 
 ## Qui a fait quoi
 

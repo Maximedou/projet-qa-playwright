@@ -10,7 +10,7 @@ complète **uniquement sa section** sur sa branche (moins de conflits git).
 | # | Parcours | Type | Responsable | Branche |
 | --- | --- | --- | --- | --- |
 | 1 | Connexion d'un compte bloqué | négatif | [À COMPLÉTER] | `feature/parcours-1` |
-| 2 | Ajout de produits au panier | positif | [À COMPLÉTER] | `feature/parcours-2` |
+| 2 | Ajout de produits au panier | positif | Abel | `feature/parcours-2` |
 | 3 | Commande complète (checkout) | positif | Maxime | `feature/parcours-3` |
 
 Phrase commune déjà disponible (`tests/steps/common.steps.ts`) :
@@ -37,7 +37,13 @@ Phrase commune déjà disponible (`tests/steps/common.steps.ts`) :
 - **Résultat attendu :**
   - le badge du panier affiche `2` ;
   - le panier liste exactement les 2 produits, avec leurs prix `$29.99` et `$9.99`.
-- [À COMPLÉTER par le responsable : variante éventuelle (retirer un produit → badge `1`)]
+- **Variante (2e scénario) :** ajouter les 2 produits, puis retirer `Sauce Labs Backpack`
+  depuis le catalogue (bouton `Remove`).
+  - le badge du panier affiche `1` ;
+  - le panier ne liste plus que `Sauce Labs Bike Light` à `$9.99`.
+- **Automatisation :** `tests/features/parcours-2-panier.feature`, étapes dans
+  `tests/steps/panier.steps.ts`, Page Objects `InventoryPage` (catalogue, badge) et
+  `CartPage` (contenu exact du panier : noms et prix, ni plus ni moins).
 
 ## Parcours 3 : commande complète (checkout)
 

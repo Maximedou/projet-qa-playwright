@@ -9,7 +9,8 @@
 import { Before, After, AfterAll, Status, setDefaultTimeout } from '@cucumber/cucumber';
 import { chromium, Browser, BrowserContext, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage'; // parcours 3
+import { InventoryPage } from '../pages/InventoryPage';
+import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage'; // parcours 3
 
 const BASE_URL = process.env.BASE_URL ?? 'https://www.saucedemo.com/';
@@ -21,9 +22,10 @@ let browser: Browser | undefined;
 let context: BrowserContext;
 export let page: Page;
 export let loginPage: LoginPage;
-export let inventoryPage: InventoryPage; // parcours 3
-export let checkoutPage: CheckoutPage; // parcours 3
 // Parcours 1, 2, 3 : ajouter ici « export let xxxPage: XxxPage; »
+export let inventoryPage: InventoryPage; // parcours 2
+export let cartPage: CartPage; // parcours 2
+export let checkoutPage: CheckoutPage; // parcours 3
 
 Before(async function () {
   // Le navigateur n'est lancé qu'une fois, puis réutilisé
@@ -36,9 +38,10 @@ Before(async function () {
   await context.tracing.start({ screenshots: true, snapshots: true });
   page = await context.newPage();
   loginPage = new LoginPage(page);
-  inventoryPage = new InventoryPage(page); // parcours 3
-  checkoutPage = new CheckoutPage(page); // parcours 3
   // Parcours 1, 2, 3 : ajouter ici « xxxPage = new XxxPage(page); »
+  inventoryPage = new InventoryPage(page); // parcours 2
+  cartPage = new CartPage(page); // parcours 2
+  checkoutPage = new CheckoutPage(page); // parcours 3
 });
 
 After(async function ({ pickle, result }) {
