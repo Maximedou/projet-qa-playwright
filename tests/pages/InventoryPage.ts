@@ -41,4 +41,9 @@ export class InventoryPage {
   async verifierBadgePanier(nombre: string) {
     await expect(this.badgePanier).toHaveText(nombre);
   }
+
+  // Parcours 3 : après une commande, le panier est vidé : le badge n'existe plus
+  async verifierPanierVide() {
+    await expect(this.badgePanier).toHaveCount(0);
+  }
 }

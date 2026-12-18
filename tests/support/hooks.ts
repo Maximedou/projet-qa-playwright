@@ -11,6 +11,7 @@ import { chromium, Browser, BrowserContext, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage'; // parcours 3
 
 const BASE_URL = process.env.BASE_URL ?? 'https://www.saucedemo.com/';
 
@@ -24,6 +25,7 @@ export let loginPage: LoginPage;
 // Parcours 1, 2, 3 : ajouter ici « export let xxxPage: XxxPage; »
 export let inventoryPage: InventoryPage; // parcours 2
 export let cartPage: CartPage; // parcours 2
+export let checkoutPage: CheckoutPage; // parcours 3
 
 Before(async function () {
   // Le navigateur n'est lancé qu'une fois, puis réutilisé
@@ -39,6 +41,7 @@ Before(async function () {
   // Parcours 1, 2, 3 : ajouter ici « xxxPage = new XxxPage(page); »
   inventoryPage = new InventoryPage(page); // parcours 2
   cartPage = new CartPage(page); // parcours 2
+  checkoutPage = new CheckoutPage(page); // parcours 3
 });
 
 After(async function ({ pickle, result }) {
