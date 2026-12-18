@@ -1,19 +1,16 @@
 // tests/steps/checkout.steps.ts
 // Steps du parcours 3 (commande complète). Chaque phrase du .feature appelle une méthode
 // d'un Page Object ; les objets viennent de hooks.ts (créés neufs à chaque scénario).
-// La connexion (« je suis connecté en tant que ... ») est dans common.steps.ts.
+// Phrases réutilisées, définies ailleurs (une phrase n'est définie qu'une fois) :
+//  - « je suis connecté en tant que ... »         : common.steps.ts
+//  - « j'ajoute le produit ... au panier », « j'ouvre le panier » : panier.steps.ts (parcours 2)
 import { When, Then } from '@cucumber/cucumber';
 import { inventoryPage, checkoutPage } from '../support/hooks';
-
-When("j'ajoute {string} au panier", async function (produit: string) {
-  await inventoryPage.ajouterAuPanier(produit);
-});
 
 When(
   'je passe commande au nom de {string} {string} {string}',
   async function (prenom: string, nom: string, codePostal: string) {
-    await inventoryPage.ouvrirPanier();
-    await checkoutPage.commencerCommande();
+    await checkoutPage.commencerCommande(); // depuis la page panier
     await checkoutPage.renseignerInformations(prenom, nom, codePostal);
   },
 );
