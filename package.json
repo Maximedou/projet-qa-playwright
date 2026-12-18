@@ -1,0 +1,20 @@
+{
+  "name": "projet-qa-playwright",
+  "version": "1.0.0",
+  "description": "Jour 2 : tests E2E de SauceDemo avec Playwright, Page Objects et Cucumber",
+  "private": true,
+  "scripts": {
+    "test:bdd": "cucumber-js",
+    "test:bdd:headed": "cucumber-js -p default -p headed",
+    "codegen": "playwright codegen https://www.saucedemo.com/"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^26.6.12",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Rapport Cucumber (régénéré à chaque exécution)
+reports/
+
+# Artefact CI téléchargé depuis GitHub Actions
+rapports-tests/
+
+# Variables locales (mot de passe) : jamais dans le dépôt
+.env
