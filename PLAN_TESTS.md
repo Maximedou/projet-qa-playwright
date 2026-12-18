@@ -32,9 +32,11 @@ Phrase commune déjà disponible (`tests/steps/common.steps.ts`) :
   | compte bloqué | `locked_out_user` | valide (`SAUCE_PASSWORD`) | `Epic sadface: Sorry, this user has been locked out.` |
   | mot de passe faux | `standard_user` | `mauvais_mdp` | `Epic sadface: Username and password do not match any user in this service` |
   | identifiant vide | (vide) | (vide) | `Epic sadface: Username is required` |
+  | mot de passe vide | `standard_user` | (vide) | `Epic sadface: Password is required` |
 
   Messages relevés sur le site le 18/12 avec le codegen (`codegen/parcours-1-connexion-refusee.ts`),
   avant l'écriture des scénarios. Dans tous les cas, l'URL reste celle de la page de connexion.
+  Cas « mot de passe vide » ajouté suite à la revue de la PR (règle métier distincte).
 
 ## Parcours 2 : ajout de produits au panier
 

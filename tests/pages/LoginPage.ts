@@ -46,11 +46,12 @@ export class LoginPage {
   // Trois preuves, car le message seul ne suffit pas (un site bogué pourrait afficher
   // l'erreur ET laisser entrer l'utilisateur) :
   //  1. le message d'erreur est exactement celui attendu (toHaveText, pas toContainText) ;
-  //  2. on n'est pas arrivé sur le catalogue ;
-  //  3. le bouton Login est toujours là : on est resté sur la page de connexion.
+  //  2. l'URL est exactement celle de la page de connexion (assertion positive :
+  //     plus précise qu'un « pas sur le catalogue », suite à la revue de Maxime) ;
+  //  3. le bouton Login est toujours là : le formulaire est toujours affiché.
   async verifierConnexionRefusee(message: string) {
     await this.verifierMessageErreur(message);
-    await expect(this.page).not.toHaveURL(/inventory\.html/);
+    await expect(this.page).toHaveURL('https://www.saucedemo.com/');
     await expect(this.boutonConnexion).toBeVisible();
   }
 }
