@@ -79,5 +79,4 @@ Projet : tests E2E de SauceDemo (Playwright, Page Objects, Cucumber), en trinôm
 ## Usage de l'IA
 
 - **Maxime** : Claude (assistant de code) pour générer le socle.
-- **Ben** : [à confirmer par Ben : outil utilisé, pour quoi, ce qui a été vérifié à la main]
-- **Abel** : [à confirmer par Abel : outil utilisé, pour quoi, ce qui a été vérifié à la main]
+- **Ben et Abel** : Claude, pour l'analyse globale.
