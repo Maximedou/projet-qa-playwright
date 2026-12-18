@@ -19,6 +19,9 @@ Then('le badge du panier affiche {string}', async function (nombre: string) {
 
 When("j'ouvre le panier", async function () {
   await inventoryPage.ouvrirPanier();
+  // Garde de navigation (pas l'assertion métier du scénario) : on confirme que le clic a bien
+  // mené à cart.html, pour un message clair si ce n'est pas le cas. Même principe que
+  // « je suis connecté en tant que » dans common.steps.ts, qui vérifie le catalogue.
   await cartPage.verifierPanierAffiche();
 });
 

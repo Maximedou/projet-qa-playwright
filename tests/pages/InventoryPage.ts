@@ -17,10 +17,11 @@ export class InventoryPage {
     this.lienPanier = page.locator('[data-test="shopping-cart-link"]');
   }
 
-  // La carte d'un produit donné (filtre exact sur le nom pour éviter les ambiguïtés)
+  // La carte d'un produit donné. getByText exact : correspondance exacte SANS regex, donc les
+  // noms avec des caractères spéciaux (ex. « Test.allTheThings() T-Shirt (Red) ») sont trouvés.
   private carteProduit(nom: string): Locator {
     return this.cartesProduits.filter({
-      has: this.page.locator('[data-test="inventory-item-name"]', { hasText: new RegExp(`^${nom}$`) }),
+      has: this.page.getByText(nom, { exact: true }),
     });
   }
 
